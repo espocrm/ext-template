@@ -264,7 +264,7 @@ Integrations tests are run from the *site* directory.
 You need to build a test instance first:
 
 1. `npm run sync`
-2. `(cd site; grunt test)`
+2. `(cd site; npm run build-test)`
 
     You need to create a config file `tests/integration/config.php`:
 
