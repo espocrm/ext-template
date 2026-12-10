@@ -18,7 +18,8 @@
         "allowJs": true,
         "checkJs": false,
         "noEmit": true,
-        "strictPropertyInitialization": false
+        "strictPropertyInitialization": false,
+        "useDefineForClassFields": true
     },
     "include": [
         "src/files/client/custom/modules/{@nameHyphen}/src",
