@@ -1,0 +1,62 @@
+name: TypeScript static analysis
+
+on:
+  push:
+    branches:
+      - 'master'
+      - 'fix'
+    paths:
+      - '**.ts'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - '.github/workflows/ts-check.yml'
+
+  pull_request:
+    paths:
+      - '**.ts'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - '.github/workflows/ts-check.yml'
+
+jobs:
+  typescript-check:
+    name: TypeScript check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Checkout site
+        uses: actions/checkout@v4
+        with:
+          repository: espocrm/espocrm
+          ref: stable
+          path: site
+          fetch-depth: 1
+          sparse-checkout: |
+            client/src/
+            client/modules/crm/src/
+            frontend/
+            js/
+            package.json
+            package-lock.json
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: 'npm'
+          cache-dependency-path: |
+            package-lock.json
+            site/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install site dependencies
+        run: npm ci
+        working-directory: site
+
+      - name: Run TypeScript check
+        run: npx tsc --noEmit
