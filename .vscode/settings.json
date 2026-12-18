@@ -2,6 +2,24 @@
     "json.schemas": [
         {
             "fileMatch": [
+                "/config.json"
+            ],
+            "url": "./node_modules/espo-extension-tools/schema/config.json"
+        },
+        {
+            "fileMatch": [
+                "/config-default.json"
+            ],
+            "url": "./node_modules/espo-extension-tools/schema/config-default.json"
+        },
+        {
+            "fileMatch": [
+                "/extension.json"
+            ],
+            "url": "./node_modules/espo-extension-tools/schema/extension.json"
+        },
+        {
+            "fileMatch": [
                 "*/Resources/routes.json"
             ],
             "url": "https://raw.githubusercontent.com/espocrm/espocrm/master/schema/routes.json"

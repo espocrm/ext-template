@@ -3,6 +3,54 @@
   <component name="JsonSchemaMappingsProjectConfiguration">
     <state>
       <map>
+        <entry key="config">
+          <value>
+            <SchemaInfo>
+              <option name="name" value="config" />
+              <option name="relativePathToSchema" value="node_modules/espo-extension-tools/schema/config.json" />
+              <option name="schemaVersion" value="JSON Schema version 7" />
+              <option name="patterns">
+                <list>
+                  <Item>
+                    <option name="path" value="config.json" />
+                  </Item>
+                </list>
+              </option>
+            </SchemaInfo>
+          </value>
+        </entry>
+        <entry key="config-default">
+          <value>
+            <SchemaInfo>
+              <option name="name" value="config-default" />
+              <option name="relativePathToSchema" value="node_modules/espo-extension-tools/schema/config-default.json" />
+              <option name="schemaVersion" value="JSON Schema version 7" />
+              <option name="patterns">
+                <list>
+                  <Item>
+                    <option name="path" value="config-default.json" />
+                  </Item>
+                </list>
+              </option>
+            </SchemaInfo>
+          </value>
+        </entry>
+        <entry key="extension">
+          <value>
+            <SchemaInfo>
+              <option name="name" value="extension" />
+              <option name="relativePathToSchema" value="node_modules/espo-extension-tools/schema/extension.json" />
+              <option name="schemaVersion" value="JSON Schema version 7" />
+              <option name="patterns">
+                <list>
+                  <Item>
+                    <option name="path" value="extension.json" />
+                  </Item>
+                </list>
+              </option>
+            </SchemaInfo>
+          </value>
+        </entry>
         <entry key="JSON Schema version 7">
           <value>
             <SchemaInfo>
