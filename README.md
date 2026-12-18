@@ -38,7 +38,8 @@ Parameters:
 * database - credentials of the dev database;
 * install.siteUrl – site url of the dev instance;
 * install.defaultOwner – a webserver owner (important to be set right);
-* install.defaultGroup – a webserver group (important to be set right).
+* install.defaultGroup – a webserver group (important to be set right);
+* repositories, requirements – extensions to install in the dev instance (see [below](#installing-additional-extensions)).
 
 
 ## Config for EspoCRM instance
@@ -119,9 +120,38 @@ Note: The version number is taken from `package.json`.
 
 ### Installing additional extensions
 
-If your extension requires other extensions, there is a way to install them automatically while building the instance.
+If your extension requires other extensions, they can be installed automatically while building the instance.
 
-Steps:
+#### Requirements
+
+As of EspoCRM v11.0, declare them in `config-default.json` (or `config.json`). The format is the same as in `data/instance.json` of the EspoCRM package manager.
+
+```json
+{
+    "repositories": [
+        {
+            "name": "my-repository",
+            "url": "https://repository.example.com/repository.json",
+            "tokenEnv": "MY_REPOSITORY_TOKEN"
+        }
+    ],
+    "requirements": {
+        "other-extension": "^2.0"
+    }
+}
+```
+
+* `requirements` – extension names mapped to version constraints;
+* `repositories` – where to fetch extensions from;
+* `tokenEnv` – optional; the name of an environment variable holding the repository access token (do not put tokens in the config).
+
+Extensions are installed upon `npm run all`. To install them again after changing the requirements, run `npm run require`.
+
+If your extension depends on them, also declare `dependencies` in `extension.json`, e.g. `{"other-extension": "^2.0"}`. They are added to the package manifest.
+
+#### Extensions directory
+
+For older EspoCRM versions, or for packages not available in any repository:
 
 1. Create the `extensions` directory in the root directory of your repository.
 2. Put needed extensions (e.g. `my-extension-1.0.0.zip`) in this directory.
