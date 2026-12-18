@@ -19,7 +19,7 @@
   "type": "module",
   "author": "{@author}",
   "dependencies": {
-    "espo-extension-tools": "github:espocrm/extension-tools#0.4.5",
+    "espo-extension-tools": "github:espocrm/extension-tools#0.6.0",
     "fs-extra": "^9.0.0"
   },
   "engines": {
