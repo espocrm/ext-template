@@ -52,6 +52,7 @@ jobs:
         php-version: ${{ matrix.php-versions }}
         tools: composer:v2
         ini-values: memory_limit=1024M
+        coverage: none
 
     - name: Cache Site Vendor
       id: cache-site-vendor
@@ -94,6 +95,13 @@ jobs:
 #      if: steps.cache-module-vendor.outputs.cache-hit != 'true'
 #      run: composer install
 #      working-directory: site/custom/Espo/Modules/{@name}/
+
+    - name: Cache PHPStan results
+      uses: actions/cache@v4
+      with:
+        path: /tmp/phpstan
+        key: ${{ runner.os }}-phpstan-${{ matrix.php-versions }}-${{ github.run_id }}
+        restore-keys: ${{ runner.os }}-phpstan-${{ matrix.php-versions }}-
 
     - name: Static analysis
       run: vendor/bin/phpstan
