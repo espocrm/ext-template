@@ -2,15 +2,10 @@
     "json.schemas": [
         {
             "fileMatch": [
-                "/config.json"
-            ],
-            "url": "./node_modules/espo-extension-tools/schema/config.json"
-        },
-        {
-            "fileMatch": [
+                "/config.json",
                 "/config-default.json"
             ],
-            "url": "./node_modules/espo-extension-tools/schema/config-default.json"
+            "url": "./node_modules/espo-extension-tools/schema/config.json"
         },
         {
             "fileMatch": [

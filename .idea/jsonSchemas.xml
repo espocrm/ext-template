@@ -14,19 +14,6 @@
                   <Item>
                     <option name="path" value="config.json" />
                   </Item>
-                </list>
-              </option>
-            </SchemaInfo>
-          </value>
-        </entry>
-        <entry key="config-default">
-          <value>
-            <SchemaInfo>
-              <option name="name" value="config-default" />
-              <option name="relativePathToSchema" value="node_modules/espo-extension-tools/schema/config-default.json" />
-              <option name="schemaVersion" value="JSON Schema version 7" />
-              <option name="patterns">
-                <list>
                   <Item>
                     <option name="path" value="config-default.json" />
                   </Item>
